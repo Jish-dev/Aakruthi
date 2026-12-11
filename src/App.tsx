@@ -2,7 +2,6 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  useLocation,
 } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -17,16 +16,13 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 function AppLayout() {
-  const { pathname } = useLocation();
-  const isHome = pathname === "/";
-
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollToTop />
 
-      { <Navbar />}
+      <Navbar />
 
-      <main className="flex-1">
+      <div className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -35,9 +31,9 @@ function AppLayout() {
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </main>
+      </div>
 
-      {!isHome && <Footer />}
+      <Footer />
     </div>
   );
 }
