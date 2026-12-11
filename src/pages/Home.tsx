@@ -1,0 +1,71 @@
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, Building2, Compass, MapPin, Landmark, Sun, Moon } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const projects = [
+    { name: "Aristo Nova", description: "Contemporary Vastu-led apartments engineered for generous natural daylight, cross-ventilation, and zero-dead-space everyday living." },
+    { name: "Aristo Palms", description: "Green-lined residential enclaves offering quiet canopy living with rapid connectivity to Bengaluru’s premier IT corridors." },
+    { name: "Aristo Pearl", description: "Enduring urban homes shaped by classical Vastu principles, fewer shared walls, and transparent craftsmanship." },
+];
+const highlights = [
+    { icon: Building2, label: "Residential portfolio", value: "4+", detail: "Aristo Enclaves" },
+    { icon: Compass, label: "Architectural ethos", value: "100%", detail: "Vastu-Compliant" },
+    { icon: MapPin, label: "Prime corridor", value: "Electronic City", detail: "Phase 1" },
+    { icon: Landmark, label: "Approved lenders", value: "6+", detail: "Banking Partners" },
+];
+const advantages = [
+    { title: "Courtyard-First Master Planning", label: "Vehicle-free greens", description: "Vehicle-free landscaped courtyards anchor the heart of the community—bringing native greenery, fresh air, and quiet gathering spaces to every doorstep.", image: "courtyard-aerial-day.webp", caption: "Central Landscaped Courtyard", detail: "100% pedestrian green core" },
+    { title: "Vastu, Daylight & Cross-Ventilation", label: "Biophilic design", description: "Vastu-aligned floor plans pair fewer shared walls with open-to-sky shafts so natural light and breeze flow effortlessly through every room.", image: "exterior-day.webp", caption: "Vastu-aligned architecture", detail: "Natural light and ventilation" },
+    { title: "Thoughtful Spaces for Every Generation", label: "Community amenities", description: "Dedicated children’s play zones, shaded seating pavilions, an open-air pool, and landscaped walking tracks offer restorative outdoor living for all ages.", image: "marvel-pool.webp", caption: "Community amenities", detail: "Spaces for every generation" },
+    { title: "Transparent Legal & Finance Support", label: "Clear documentation", description: "Complete project documentation and streamlined home-loan assistance across leading national and international banking partners.", image: "entry-dusk-CI6lxvjE.jpg", caption: "Legal & finance support", detail: "Clear documentation" },
+];
+const banks = ["State Bank of India", "LIC Housing Finance", "Axis Bank", "ICICI Bank", "ING Vysya Bank", "Deutsche Bank"];
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+
+export default function Home() {
+  const [night, setNight] = useState(false);
+  const [active, setActive] = useState(0);
+  const reduced = useReducedMotion();
+  const selected = advantages[active];
+  const reveal = { initial: { opacity: reduced ? 1 : 0, y: reduced ? 0 : 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.12 }, transition: { duration: reduced ? 0 : 0.65 } };
+  return (
+    <main className="bg-ivory text-navy">
+      <section className="bg-navy text-white">
+        <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+          <motion.div initial={{opacity: reduced ? 1 : 0, x: reduced ? 0 : -20}} animate={{opacity:1,x:0}} transition={{duration: reduced ? 0 : 0.7}} className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-[max(3rem,calc((100vw-1320px)/2))] lg:py-20">
+            <p className="section-label section-label-light">Aakruthi Group · South Bengaluru</p>
+            <h1 className="mt-6 font-display text-[clamp(2.6rem,4.6vw,5rem)] leading-[1.08] tracking-tight">Courtyard homes crafted in <em className="text-gold">Electronic City.</em></h1>
+            <p className="mt-6 max-w-md text-sm leading-7 text-white/75">Vastu-compliant residences shaped by abundant natural light, vehicle-free landscaped courtyards, and enduring architectural proportion.</p>
+            <div className="mt-8 flex flex-wrap gap-3"><a href="#developments" className="btn-primary">Explore developments <ArrowRight size={17}/></a><Link to="/contact" className="btn-outline">Schedule a private site visit <ArrowUpRight size={16}/></Link></div>
+          </motion.div>
+          <div className="relative min-h-[340px] overflow-hidden sm:min-h-[440px] lg:min-h-[620px]">
+            <motion.img initial={{scale:reduced?1:1.07}} animate={{scale:1}} transition={{duration:reduced?0:1.2}} src="/entry-dusk-CI6lxvjE.jpg" alt="Aristo Marvel residential development" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover"/>
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 to-transparent px-6 pb-7 pt-24 sm:px-10"><div className="border-l-2 border-gold pl-4"><p className="font-display text-2xl">Aristo Marvel · Flagship Enclave</p><p className="mt-2 text-xs text-white/80">Neeladri Layout, Electronic City Phase 1</p></div></div>
+          </div>
+        </div>
+      </section>
+      <section className="border-b border-line bg-white"><div className="site-container grid grid-cols-2 lg:grid-cols-4">
+        {highlights.map(({icon:Icon,label,value,detail},i)=><motion.article key={label} {...reveal} transition={{duration:reduced?0:0.5,delay:reduced?0:i*0.08}} className="border-b border-line px-3 py-7 sm:px-6 lg:border-b-0 lg:border-r last:border-r-0"><Icon size={23} className="mb-4 text-gold-dark" strokeWidth={1.5}/><p className="text-[10px] font-bold uppercase tracking-wider text-muted">{label}</p><p className="mt-2 font-display text-2xl sm:text-3xl">{value}</p><p className="mt-1 text-xs text-muted">{detail}</p></motion.article>)}
+      </div></section>
+      <section id="developments" className="site-container section-padding">
+        <motion.div {...reveal} className="mb-10 flex flex-wrap items-end justify-between gap-5"><div><p className="section-label">The Aristo Portfolio</p><h2 className="section-heading mt-3">Signature developments</h2></div><Link to="/about" className="btn-outline">About the builder <ArrowUpRight size={17}/></Link></motion.div>
+        <motion.article {...reveal} className="grid items-center gap-0 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="image-frame aspect-[4/3] sm:aspect-[16/10]"><img src="/images/marvel-pool.webp" alt="Aristo Marvel open-air pool and landscaped gardens" loading="lazy"/></div>
+          <div className="relative bg-white p-7 sm:p-10 lg:-ml-12 lg:shadow-xl"><p className="section-label">Neeladri Layout · Electronic City Phase 1</p><h3 className="mt-4 font-display text-4xl sm:text-5xl">Aristo Marvel</h3><p className="mt-4 border-y border-line py-4 text-sm font-bold">2 &amp; 3 BHK · Six storeys and rooftop deck</p><p className="mt-5 text-sm leading-7 text-muted">Thoughtfully proportioned 2 and 3 BHK courtyard residences framed by landscaped gardens, sunlit open-to-sky shafts, an open-air pool, and a private clubhouse.</p><Link to="/homeview" className="btn-secondary mt-6">View Aristo Marvel renders <ArrowRight size={17}/></Link></div>
+        </motion.article>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">{projects.map((project,i)=><motion.article key={project.name} {...reveal} className="group flex flex-col border-t-2 border-gold bg-white p-6 sm:p-8"><span aria-hidden="true" className="font-display text-5xl text-navy/15">0{i+1}</span><p className="mt-5 text-[10px] font-bold uppercase tracking-wider text-gold-dark">Electronic City Vicinity</p><h3 className="mt-3 font-display text-3xl">{project.name}</h3><p className="mb-7 mt-4 text-sm leading-7 text-muted">{project.description}</p><Link to={`/contact?project=${encodeURIComponent(project.name)}`} className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-4 text-sm font-bold hover:text-gold-dark">Enquire about {project.name}<ArrowRight size={16} className="shrink-0 transition-transform group-hover:translate-x-1"/></Link></motion.article>)}</div>
+      </section>
+      <section className="dark-section section-padding"><div className="site-container">
+        <motion.div {...reveal} className="mb-8 flex flex-wrap items-end justify-between gap-6"><div><p className="section-label">A closer look at Aristo Marvel</p><h2 className="section-heading mt-3">From daylight to dusk</h2></div><div role="group" aria-label="Property lighting view" className="flex rounded-full border border-white/20 p-1">{[{value:false,label:'Day View',icon:Sun},{value:true,label:'Night View',icon:Moon}].map(({value,label,icon:Icon})=><button key={label} type="button" aria-pressed={night===value} onClick={()=>setNight(value)} className={`flex items-center gap-2 rounded-full px-4 py-3 text-xs font-bold transition-colors ${night===value?'bg-gold text-navy':'text-white hover:bg-white/10'}`}><Icon size={17}/>{label}</button>)}</div></motion.div>
+        <div className="grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">{[{name:'Courtyard architecture',file:'exterior'},{name:'Vehicle-free central courtyard',file:'courtyard'}].map(item=><figure key={item.file} className="relative overflow-hidden bg-navy-light"><div className="relative h-[280px] overflow-hidden sm:h-[400px] lg:h-[460px]"><AnimatePresence initial={false}><motion.img key={`${item.file}-${night}`} initial={{opacity:reduced?1:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:0.5}} src={`/images/${item.file}-${night?'night':'day'}.webp`} alt={`${item.name} ${night?'Night view':'Daylight'}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover"/></AnimatePresence></div><figcaption className="flex flex-wrap justify-between gap-2 border-t border-white/10 p-5 text-sm"><span>{item.name}</span><span className="text-gold">{night?'Night view':'Daylight'}</span></figcaption></figure>)}</div>
+        <Link to="/homeview" className="btn-outline mt-7">Open the full gallery <ArrowRight size={17}/></Link>
+      </div></section>
+      <section className="site-container section-padding"><motion.div {...reveal} className="mb-10 max-w-3xl"><p className="section-label">The Aakruthi Advantage</p><h2 className="section-heading mt-3">Designed for life around the courtyard.</h2><p className="section-description mt-5">From quiet morning walks to weekends by the open-air pool, shared green spaces are woven into the way every Aristo community is planned.</p><Link to="/about" className="btn-secondary mt-6">Explore our philosophy <ArrowRight size={17}/></Link></motion.div>
+        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-14"><div className="lg:sticky lg:top-28"><figure className="overflow-hidden rounded-xl bg-navy text-white"><AnimatePresence mode="wait" initial={false}><motion.div key={selected.image} initial={{opacity:reduced?1:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:0.25}}><img src={`/images/${selected.image}`} alt={selected.caption} loading="lazy" className="aspect-[4/3] w-full object-cover"/><figcaption className="p-6"><p className="text-xs font-bold uppercase tracking-wider text-gold">0{active+1} · {selected.label}</p><p className="mt-3 font-display text-2xl">{selected.caption}</p><p className="mt-2 text-xs text-white/70">{selected.detail}</p></figcaption></motion.div></AnimatePresence></figure></div>
+        <div>{advantages.map((item,i)=><motion.div key={item.title} {...reveal} className={`border-b border-line ${active===i?'border-l-2 border-l-gold bg-white':''}`}><button type="button" aria-pressed={active===i} onClick={()=>setActive(i)} className="flex w-full items-start gap-4 p-5 text-left sm:p-6"><span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold ${active===i?'bg-navy text-gold':'bg-navy/5'}`}>0{i+1}</span><span className="flex-1"><span className="block font-display text-xl sm:text-2xl">{item.title}</span><span className="mt-2 block text-[10px] font-bold uppercase tracking-wider text-gold-dark">{item.label}</span><span className="mt-3 block text-sm leading-7 text-muted">{item.description}</span></span><ArrowUpRight size={18} className={`shrink-0 transition-transform ${active===i?'rotate-90 text-gold-dark':'text-muted'}`}/></button></motion.div>)}</div></div>
+      </section>
+      <section className="border-y border-line bg-white section-padding"><div className="site-container"><motion.div {...reveal} className="mx-auto mb-10 max-w-2xl text-center"><p className="section-label">Seamless financing</p><h2 className="section-heading mt-3">Approved home finance partners</h2><p className="mt-4 text-sm leading-7 text-muted">Pre-vetted project documentation for smooth loan processing with leading financial institutions.</p></motion.div><div className="grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-3">{banks.map((bank,i)=><motion.div key={bank} {...reveal} transition={{duration:reduced?0:0.4,delay:reduced?0:i*0.06}} className="flex min-h-28 flex-col items-center justify-center gap-3 bg-white p-4 text-center text-sm font-bold"><Landmark size={23} strokeWidth={1.4} className="text-gold-dark"/>{bank}</motion.div>)}</div></div></section>
+      <section className="site-container py-12 sm:py-20"><motion.div {...reveal} className="relative isolate overflow-hidden rounded-xl bg-navy px-6 py-12 text-white sm:px-12 lg:px-16 lg:py-20"><div aria-hidden="true" className="absolute -right-20 -top-32 -z-10 h-96 w-96 rounded-full border border-gold/20"/><div aria-hidden="true" className="absolute -right-8 -top-20 -z-10 h-72 w-72 rounded-full border border-gold/20"/><p className="section-label section-label-light">Visit us in Bengaluru</p><h2 className="section-heading mt-4">Come see it <em className="text-gold">for yourself.</em></h2><p className="mt-5 max-w-lg text-sm leading-7 text-white/75">Request model floor plans, brochures, or a guided walkthrough at Electronic City Phase 1.</p><div className="mt-7 flex flex-wrap gap-3"><Link to="/contact" className="btn-primary">Enquire now <ArrowRight size={17}/></Link><Link to="/homeview" className="btn-outline">Home views <ArrowUpRight size={17}/></Link></div></motion.div></section>
+    </main>
+  );
+}

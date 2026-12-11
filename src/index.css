@@ -1,0 +1,607 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap");
+
+@import "tailwindcss";
+
+/* ========================================
+   AAKRUTHI — GLOBAL DESIGN SYSTEM
+======================================== */
+
+@theme {
+  --color-primary: #0b1628;
+  --color-secondary: #e8b94f;
+  --color-cream: #f8f6f0;
+  --color-dark: #101c2d;
+
+  --color-navy: #0b1628;
+  --color-navy-light: #142640;
+  --color-navy-soft: #203854;
+
+  --color-gold: #e8b94f;
+  --color-gold-light: #f3d58d;
+  --color-gold-dark: #967020;
+
+  --color-ivory: #f8f6f0;
+  --color-muted: #647084;
+  --color-line: #e3dfd5;
+
+  --font-sans: "Manrope", sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-cream);
+  color: var(--color-dark);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   RESPONSIVE CONTAINERS
+======================================== */
+
+.site-container {
+  width: min(calc(100% - 40px), 1320px);
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: clamp(48px, 6vw, 100px);
+}
+
+@media (min-width: 768px) {
+  .site-container {
+    width: min(calc(100% - 64px), 1320px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    width: min(calc(100% - 112px), 1320px);
+  }
+}
+
+/* ========================================
+   TYPOGRAPHY
+======================================== */
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+
+.section-label::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+.section-label-light {
+  color: var(--color-gold-light);
+}
+
+.display-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.8vw, 5.8rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.section-description {
+  max-width: 620px;
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  line-height: 1.9;
+  color: var(--color-muted);
+}
+
+.gold-text {
+  color: var(--color-gold-dark);
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn-primary,
+.btn-secondary,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 13px 24px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.btn-primary {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.btn-secondary {
+  background: var(--color-navy);
+  color: white;
+}
+
+.btn-outline {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.btn-primary:hover {
+  background: var(--color-gold-light);
+  box-shadow: 0 6px 20px rgb(232 185 79 / 18%);
+}
+
+.btn-secondary:hover {
+  background: var(--color-navy-soft);
+}
+
+.btn-outline:hover {
+  background: rgb(232 185 79 / 10%);
+  border-color: var(--color-gold);
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-outline:active {
+  transform: scale(0.98);
+}
+
+.btn-primary svg,
+.btn-secondary svg,
+.btn-outline svg {
+  flex-shrink: 0;
+  transition: transform 250ms ease;
+}
+
+.btn-primary:hover svg,
+.btn-secondary:hover svg,
+.btn-outline:hover svg {
+  transform: translateX(3px);
+}
+
+/* ========================================
+   DARK SECTIONS
+======================================== */
+
+.dark-section {
+  background: var(--color-navy);
+  color: white;
+}
+
+.dark-section .section-label {
+  color: var(--color-gold-light);
+}
+
+.dark-section .section-description {
+  color: rgb(255 255 255 / 72%);
+}
+
+.dark-section .gold-text {
+  color: var(--color-gold);
+}
+
+/* ========================================
+   ARCHITECTURAL IMAGE EFFECTS
+======================================== */
+
+.image-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 12px;
+  background: var(--color-navy-light);
+}
+
+.image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 800ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .image-frame:hover img {
+    transform: scale(1.045);
+  }
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 25%,
+    rgb(11 22 40 / 82%) 100%
+  );
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.premium-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(11 22 40 / 9%);
+  border-radius: 12px;
+  background: white;
+  transition:
+    transform 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+@media (hover: hover) {
+  .premium-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(232 185 79 / 70%);
+    box-shadow: 0 12px 32px rgb(11 22 40 / 8%);
+  }
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+
+.form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 16px;
+  border: 1px solid rgb(11 22 40 / 15%);
+  border-radius: 6px;
+  background: white;
+  color: var(--color-dark);
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.form-input::placeholder {
+  color: #8992a0;
+}
+
+.form-input:focus {
+  border-color: var(--color-gold-dark);
+  box-shadow: 0 0 0 3px rgb(232 185 79 / 15%);
+}
+
+textarea.form-input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+/* ========================================
+   ANIMATION KEYFRAMES
+======================================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes imageReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes menuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineReveal {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ========================================
+   REUSABLE ANIMATION CLASSES
+======================================== */
+
+.animate-fade-up {
+  animation: fadeUp 750ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 650ms ease both;
+}
+
+.animate-slide-left {
+  animation: slideLeft 750ms ease both;
+}
+
+.animate-image-reveal {
+  animation: imageReveal 900ms ease both;
+}
+
+.animate-menu {
+  animation: menuReveal 250ms ease both;
+}
+
+.animate-line {
+  transform-origin: left;
+  animation: lineReveal 700ms ease both;
+}
+
+.gallery-reveal {
+  animation: fadeIn 450ms ease both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+/* ========================================
+   GALLERY & SCROLL UTILITIES
+======================================== */
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.snap-gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+}
+
+.snap-gallery > * {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+/* ========================================
+   MOBILE OPTIMIZATION
+======================================== */
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  .display-heading {
+    font-size: clamp(2.4rem, 10vw, 3.5rem);
+  }
+
+  .section-heading {
+    font-size: clamp(1.9rem, 7.5vw, 2.7rem);
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .section-description {
+    line-height: 1.8;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline {
+    min-height: 46px;
+    padding: 12px 18px;
+    font-size: 12px;
+  }
+
+  .image-frame,
+  .premium-card {
+    border-radius: 10px;
+  }
+
+  .form-input {
+    font-size: 16px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY — REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
