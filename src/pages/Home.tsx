@@ -14,18 +14,18 @@ const highlights = [
     { icon: Landmark, label: "Approved lenders", value: "6+", detail: "Banking Partners" },
 ];
 const advantages = [
-    { title: "Courtyard-First Master Planning", label: "Vehicle-free greens", description: "Vehicle-free landscaped courtyards anchor the heart of the community—bringing native greenery, fresh air, and quiet gathering spaces to every doorstep.", image: "courtyard-aerial-day.webp", caption: "Central Landscaped Courtyard", detail: "100% pedestrian green core" },
+    { title: "Courtyard-First Master Planning", label: "Vehicle-free greens", description: "Vehicle-free landscaped courtyards anchor the heart of the community—bringing native greenery, fresh air, and quiet gathering spaces to every doorstep.", image: "courtyard-aerial-day-BxjFpf88.jpg", caption: "Central Landscaped Courtyard", detail: "100% pedestrian green core" },
     { title: "Vastu, Daylight & Cross-Ventilation", label: "Biophilic design", description: "Vastu-aligned floor plans pair fewer shared walls with open-to-sky shafts so natural light and breeze flow effortlessly through every room.", image: "exterior-day.webp", caption: "Vastu-aligned architecture", detail: "Natural light and ventilation" },
     { title: "Thoughtful Spaces for Every Generation", label: "Community amenities", description: "Dedicated children’s play zones, shaded seating pavilions, an open-air pool, and landscaped walking tracks offer restorative outdoor living for all ages.", image: "marvel-pool.webp", caption: "Community amenities", detail: "Spaces for every generation" },
     { title: "Transparent Legal & Finance Support", label: "Clear documentation", description: "Complete project documentation and streamlined home-loan assistance across leading national and international banking partners.", image: "entry-dusk-CI6lxvjE.jpg", caption: "Legal & finance support", detail: "Clear documentation" },
 ];
 const banks = [
-  { name: "State Bank of India", logo: "/public/sbi.png" },
-  { name: "LIC Housing Finance", logo: "/public/LIC_Housing_Finance_logo.png" },
-  { name: "Axis Bank", logo: "/public/axis-bank.png" },
-  { name: "ICICI Bank", logo: "/public/icici.webp" },
-  { name: "ING Vysya Bank", logo: "/public/ing-vysya.png" },
-  { name: "Deutsche Bank", logo: "/public/deutsche.webp" },
+  { name: "State Bank of India", logo: "/sbi.png" },
+  { name: "LIC Housing Finance", logo: "/LIC_Housing_Finance_logo.png" },
+  { name: "Axis Bank", logo: "/axis-bank.png" },
+  { name: "ICICI Bank", logo: "/icici.webp" },
+  { name: "ING Vysya Bank", logo: "/ing-vysya.png" },
+  { name: "Deutsche Bank", logo: "/deutsche.webp" },
 ];
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
